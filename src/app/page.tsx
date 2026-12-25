@@ -8,13 +8,15 @@ import { ProofBand } from "@/components/home/ProofBand";
 import { Testimonials } from "@/components/home/Testimonials";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+
+const homeDescription =
+  "Vighnova Studio is an Indian-rooted creative technology studio in Indore — brand identity, UI/UX product design and creative web engineering for ambitious founders and category-defining brands worldwide.";
 
 export const metadata: Metadata = buildMetadata({
   title: "Vighnova Studio — Creative Technology, Branding & UI/UX Studio in Indore, India",
-  description:
-    "Vighnova Studio is an Indian-rooted creative technology studio in Indore — brand identity, UI/UX product design and creative web engineering for ambitious founders and category-defining brands worldwide.",
+  description: homeDescription,
   path: "/",
   keywords: [
     "creative agency in Indore",
@@ -32,13 +34,21 @@ export default function HomePage() {
       <ProofBand />
       <CapabilitiesGrid />
       <OrnamentStrip />
-      <Testimonials />
-      <OrnamentStrip />
       <JournalSection />
       <OrnamentStrip />
       <FeaturedImpact />
+      <Testimonials />
       <Footer />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }])} />
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/",
+            name: "Vighnova Studio — Creative Technology, Branding & UI/UX Studio in Indore, India",
+            description: homeDescription,
+          }),
+          breadcrumbSchema([{ name: "Home", path: "/" }]),
+        ]}
+      />
     </>
   );
 }

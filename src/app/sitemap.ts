@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   return [
-    { url: `${base}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/work`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...projects.map((project) => ({
       url: `${base}/work/${project.slug}`,
@@ -28,10 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/journal`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...journalPosts.map((post) => ({
       url: `${base}/journal/${post.slug}`,
-      lastModified: new Date(`${post.date}T00:00:00Z`),
+      lastModified: new Date(`${post.dateModified}T00:00:00Z`),
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
+    { url: `${base}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.8 },
     {
       url: `${base}/privacy`,

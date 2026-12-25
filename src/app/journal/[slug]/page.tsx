@@ -7,8 +7,10 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { KolamStar } from "@/components/ui/KolamStar";
 import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { getAuthor } from "@/content/authors";
 import { getJournalPost, getNextPost, journalPosts } from "@/content/journal";
-import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { getService } from "@/content/services";
+import { articleSchema, breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { formatCardDate, formatLongDate, formatReadTime, toDevanagari } from "@/lib/utils";
 
@@ -24,6 +26,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getJournalPost(slug);
   if (!post) return {};
+  const author = getAuthor(post.authorSlug);
   return buildMetadata({
     title: post.title,
     description: post.excerpt,
@@ -36,7 +39,8 @@ export async function generateMetadata({
     ],
     type: "article",
     publishedTime: post.date,
-    authors: [post.author.name],
+    modifiedTime: post.dateModified,
+    authors: [author.name],
   });
 }
 
@@ -49,6 +53,8 @@ export default async function JournalArticlePage({
   const post = getJournalPost(slug);
   if (!post) notFound();
 
+  const author = getAuthor(post.authorSlug);
+  const relatedService = post.relatedService ? getService(post.relatedService) : undefined;
   const postIndex = journalPosts.findIndex((item) => item.slug === post.slug);
   const next = getNextPost(post.slug);
   const other = journalPosts[(postIndex + 2) % journalPosts.length];
@@ -90,23 +96,23 @@ export default async function JournalArticlePage({
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <div className="flex items-center gap-4">
                   <span className="relative size-12 shrink-0 overflow-hidden rounded-full border border-obsidian/20 bg-bone-warm">
-                    {post.author.avatar ? (
+                    {author.avatar ? (
                       <Image
-                        src={post.author.avatar}
-                        alt=""
+                        src={author.avatar}
+                        alt={`Portrait of ${author.name}`}
                         fill
                         sizes="48px"
                         className="object-cover"
                       />
                     ) : (
                       <span className="flex size-full items-center justify-center font-display text-[18px] font-bold text-obsidian">
-                        {post.author.name.charAt(0)}
+                        {author.name.charAt(0)}
                       </span>
                     )}
                   </span>
                   <div className="flex flex-col gap-1">
-                    <p className="text-[15px] font-medium leading-5">{post.author.name}</p>
-                    <p className="type-label text-obsidian/70">{post.author.role.toUpperCase()}</p>
+                    <p className="text-[15px] font-medium leading-5">{author.name}</p>
+                    <p className="type-label text-obsidian/70">{author.role.toUpperCase()}</p>
                   </div>
                 </div>
                 <p className="type-label flex items-center gap-2 text-obsidian">
@@ -174,6 +180,19 @@ export default async function JournalArticlePage({
                 <div className="border-t border-obsidian/10 pt-4">
                   <p className="type-label text-obsidian/75">Published</p>
                   <p className="mt-1 text-[15px] text-obsidian">{formatLongDate(post.date)}</p>
+                  {post.dateModified !== post.date && (
+                    <>
+                      <p className="type-label mt-3 text-obsidian/75">Updated</p>
+                      <p className="mt-1 text-[15px] text-obsidian">
+                        {formatLongDate(post.dateModified)}
+                      </p>
+                    </>
+                  )}
+                </div>
+                <div className="border-t border-obsidian/10 pt-4">
+                  <p className="type-label text-obsidian/75">Written by</p>
+                  <p className="mt-1 text-[15px] text-obsidian">{author.name}</p>
+                  <p className="mt-1 text-[13px] leading-5 text-slate-ink">{author.bio}</p>
                 </div>
               </div>
             </aside>
@@ -222,6 +241,58 @@ export default async function JournalArticlePage({
                   )}
                 </section>
               ))}
+
+              {relatedService && (
+                <aside className="flex max-w-[700px] flex-col gap-3 rounded-[12px] border border-obsidian/15 bg-bone-warm p-6 md:p-8">
+                  <p className="type-label text-obsidian/75">Related capability</p>
+                  <h2 className="font-display text-[22px] font-bold leading-7 tracking-[-0.02em]">
+                    {relatedService.headline}
+                  </h2>
+                  <p className="text-[16px] leading-6 text-obsidian/85">{relatedService.summary}</p>
+                  <Link
+                    href={`/services/${relatedService.slug}`}
+                    className="type-label mt-1 inline-flex items-center gap-2 text-obsidian transition-colors duration-150 hover:text-vermilion"
+                  >
+                    Explore {relatedService.name}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </aside>
+              )}
+
+              {post.references && post.references.length > 0 && (
+                <aside
+                  aria-labelledby="sources-heading"
+                  className="flex max-w-[700px] flex-col gap-3 border-t border-obsidian/15 pt-6"
+                >
+                  <h2 id="sources-heading" className="type-label text-obsidian/75">
+                    Sources &amp; further reading
+                  </h2>
+                  <ul className="flex flex-col gap-3">
+                    {post.references.map((reference) => (
+                      <li key={reference.href} className="flex flex-col gap-1">
+                        <a
+                          href={reference.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-start gap-2 text-[16px] leading-6 text-obsidian underline decoration-obsidian/30 underline-offset-4 transition-colors duration-150 hover:text-vermilion"
+                        >
+                          <span aria-hidden="true" className="mt-0.5 shrink-0">
+                            ↗
+                          </span>
+                          {reference.label}
+                        </a>
+                        {reference.note && (
+                          <span className="text-[14px] leading-5 text-slate-ink">{reference.note}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-[13px] leading-5 text-slate-ink">
+                    External sources are cited for context. Opinions expressed in this essay are the
+                    author’s own.
+                  </p>
+                </aside>
+              )}
             </div>
 
             <div className="hidden lg:col-span-2 lg:flex lg:justify-end">
@@ -281,7 +352,9 @@ export default async function JournalArticlePage({
                   <span className="font-display text-[20px] font-bold leading-6 tracking-[-0.02em] transition-colors duration-150 group-hover:text-vermilion sm:text-[22px]">
                     {item.title}
                   </span>
-                  <span className="type-label text-obsidian/75">{item.author.name.toUpperCase()}</span>
+                  <span className="type-label text-obsidian/75">
+                    {getAuthor(item.authorSlug).name.toUpperCase()}
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"
@@ -300,6 +373,11 @@ export default async function JournalArticlePage({
       <JsonLd
         data={[
           articleSchema(post),
+          webPageSchema({
+            path: `/journal/${post.slug}`,
+            name: post.title,
+            description: post.excerpt,
+          }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Journal", path: "/journal" },

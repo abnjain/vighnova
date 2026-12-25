@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Analytics } from "@/components/shared/Analytics";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { MehrabClipDefs } from "@/components/shared/MehrabClipDefs";
+import { ScrollManager } from "@/components/shared/ScrollManager";
 import { Header } from "@/components/layout/Header";
 import { isIndexable, siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <MehrabClipDefs />
+        <ScrollManager />
         <Header />
         <main id="main">{children}</main>
         <Analytics />

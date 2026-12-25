@@ -2,15 +2,21 @@ import { Footer } from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DefinitionList } from "@/components/shared/DefinitionList";
+import { FaqSection } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { KolamStar } from "@/components/ui/KolamStar";
 import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { RangoliDivider } from "@/components/ui/RangoliDivider";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { JournalCard } from "@/components/journal/JournalCard";
 import { WorkCard } from "@/components/work/WorkCard";
+import { getDefinitionsForService } from "@/content/definitions";
+import { serviceFaqs } from "@/content/faqs";
+import { journalPosts } from "@/content/journal";
 import { getProject } from "@/content/projects";
 import { getService, services } from "@/content/services";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -45,6 +51,10 @@ export default async function ServiceDetailPage({
   const related = service.related
     .map((projectSlug) => getProject(projectSlug))
     .filter((project): project is NonNullable<typeof project> => Boolean(project));
+
+  const terms = getDefinitionsForService(service.slug);
+  const faqs = serviceFaqs[service.slug] ?? [];
+  const relatedEssays = journalPosts.filter((post) => post.relatedService === service.slug);
 
   const devanagariIndex = service.index === "01" ? "०१" : service.index === "02" ? "०२" : "०३";
 
@@ -191,9 +201,64 @@ export default async function ServiceDetailPage({
         </>
       )}
 
+      {terms.length > 0 && (
+        <div className="pb-16 lg:pb-24">
+          <DefinitionList
+            terms={terms}
+            index="/ ०५"
+            label="Concepts, defined"
+            title={`${service.name} concepts, defined`}
+          />
+        </div>
+      )}
+
+      {relatedEssays.length > 0 && (
+        <>
+          <OrnamentStrip />
+          <section
+            aria-labelledby="service-essays-heading"
+            className="bg-bone pb-16 pt-12 lg:pb-24 lg:pt-16"
+          >
+            <div className="container-page flex flex-col gap-8">
+              <div className="flex flex-col gap-4">
+                <SectionLabel index="/ ०६" label="From the journal" />
+                <h2 id="service-essays-heading" className="type-headline-lg text-obsidian">
+                  Notes on craft.
+                </h2>
+                <RangoliDivider className="w-[160px]" />
+              </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {relatedEssays.map((post, index) => (
+                  <JournalCard key={post.slug} post={post} index={index} />
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {faqs.length > 0 && (
+        <FaqSection
+          id="service-faq"
+          index="/ ०७"
+          label="Questions"
+          title={`${service.name} — common questions`}
+          faqs={faqs}
+          seeAllHref="/faq"
+          seeAllLabel="Read all questions"
+          className="pb-16 pt-4 lg:pb-[120px]"
+        />
+      )}
+
       <JsonLd
         data={[
           serviceSchema(service),
+          webPageSchema({
+            path: `/services/${service.slug}`,
+            name: service.seoTitle,
+            description: service.seoDescription,
+          }),
+          ...(faqs.length > 0 ? [faqSchema(faqs, `/services/${service.slug}`)] : []),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },

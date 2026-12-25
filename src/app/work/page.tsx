@@ -5,7 +5,7 @@ import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { projects } from "@/content/projects";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, collectionPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -29,8 +29,13 @@ export default function WorkPage() {
         className="bg-bone pb-16 pt-[100px] lg:pb-[120px] lg:pt-[124px]"
       >
         <div className="container-page">
-          <div className="mb-6">
+          <div className="mb-6 flex flex-col gap-5">
             <SectionLabel index="/ 01 ०१" label="Selected Work (2024–2026)" />
+            <p className="max-w-[640px] text-[18px] leading-[27px] text-obsidian/85">
+              Case studies from Vighnova Studio across brand identity, packaging, UI/UX product
+              design and creative web engineering. Each study covers the challenge, the strategy,
+              the design system and what was delivered.
+            </p>
           </div>
           <WorkGrid
             projects={projects}
@@ -49,10 +54,22 @@ export default function WorkPage() {
       </section>
       <OrnamentStrip />
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
-        ])}
+        data={[
+          collectionPageSchema({
+            path: "/work",
+            name: "Selected Work — Vighnova Studio",
+            description:
+              "Case studies from Vighnova Studio across brand identity, packaging, UI/UX product design and creative web engineering.",
+            items: projects.map((project) => ({
+              name: `${project.title} — case study`,
+              path: `/work/${project.slug}`,
+            })),
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+          ]),
+        ]}
       />
       <Footer />
     </>

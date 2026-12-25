@@ -27,7 +27,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 110px;
     -webkit-text-size-adjust: 100%;
   }
@@ -280,10 +279,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .reveal,
   .reveal-delay-1,
   .reveal-delay-2,

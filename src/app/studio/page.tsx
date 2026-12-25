@@ -1,13 +1,15 @@
 import { Footer } from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FaqSection } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { KolamStar } from "@/components/ui/KolamStar";
 import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { SampleNote } from "@/components/ui/SampleNote";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { studioPageFaqs } from "@/content/faqs";
 import { studioPrinciples, studioQuotes, team, trustedBy } from "@/content/studio";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -121,13 +123,13 @@ export default function StudioPage() {
                 key={member.name}
                 className="flex flex-col gap-4 rounded-[12px] border border-obsidian/15 bg-bone-warm p-[21px]"
               >
-                <div className="mehrab-clip relative h-[288px] w-full overflow-hidden bg-bone">
+                <div className="mehrab-clip relative h-[288px] w-full overflow-hidden bg-obsidian">
                   <Image
                     src={member.image}
                     alt={member.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 290px, 90vw"
-                    className="object-cover grayscale"
+                    className="object-contain grayscale"
                   />
                   <Image
                     src="/images/graphics/mehrab-thumb.svg"
@@ -216,11 +218,33 @@ export default function StudioPage() {
         </div>
       </section>
 
+      <FaqSection
+        id="studio-faq"
+        index="/ 06 ०६"
+        label="Working with us"
+        title="Working with Vighnova Studio."
+        intro="How a studio in Indore, India works with founders and product teams across the world."
+        faqs={studioPageFaqs}
+        seeAllHref="/faq"
+        seeAllLabel="Read all questions"
+        className="pb-16 pt-0 lg:pb-[120px]"
+      />
+
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Studio", path: "/studio" },
-        ])}
+        data={[
+          webPageSchema({
+            path: "/studio",
+            name: "Studio — Indian-Rooted Creative Technology Studio in Indore",
+            description:
+              "Vighnova Studio is a senior-led creative technology studio in Indore, India — 50% Indian architectural heritage, 50% Swiss editorial discipline.",
+            type: "AboutPage",
+          }),
+          faqSchema(studioPageFaqs, "/studio"),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Studio", path: "/studio" },
+          ]),
+        ]}
       />
       <Footer />
     </>

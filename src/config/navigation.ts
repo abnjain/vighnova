@@ -15,6 +15,7 @@ export const footerNav: NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Studio", href: "/studio" },
   { label: "Journal", href: "/journal" },
+  { label: "FAQ", href: "/faq" },
   { label: "Inquire", href: "/contact" },
 ];
 

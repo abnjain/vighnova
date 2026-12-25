@@ -6,7 +6,8 @@ import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { RangoliDivider } from "@/components/ui/RangoliDivider";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { journalPosts } from "@/content/journal";
-import { breadcrumbSchema } from "@/lib/schema";
+import { siteConfig } from "@/config/site";
+import { blogSchema, breadcrumbSchema, collectionPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -41,10 +42,19 @@ export default function JournalPage() {
               </h1>
               <RangoliDivider className="w-[160px]" />
             </div>
-            <p className="max-w-[420px] text-[18px] leading-[27px] text-obsidian/85 lg:text-right">
-              Essays and field notes on brand systems, UI/UX, product engineering and creative
-              technology — written by the Vighnova collective in Indore.
-            </p>
+            <div className="flex max-w-[420px] flex-col gap-3 lg:items-end lg:text-right">
+              <p className="text-[18px] leading-[27px] text-obsidian/85">
+                Essays and field notes on brand systems, UI/UX, product engineering and creative
+                technology — written by the Vighnova collective in Indore.
+              </p>
+              <a
+                href="/rss.xml"
+                className="type-label inline-flex items-center gap-2 text-obsidian transition-colors duration-150 hover:text-vermilion"
+              >
+                Subscribe via RSS
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -56,10 +66,24 @@ export default function JournalPage() {
       </section>
       <OrnamentStrip />
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Journal", path: "/journal" },
-        ])}
+        data={[
+          blogSchema(),
+          collectionPageSchema({
+            path: "/journal",
+            name: "Vighnova Studio Journal",
+            description:
+              "Essays and field notes on brand systems, UI/UX, product engineering and creative technology.",
+            items: journalPosts.map((post) => ({
+              name: post.title,
+              path: `/journal/${post.slug}`,
+            })),
+            partOf: { "@type": "Blog", "@id": `${siteConfig.url}/journal#blog`, name: "Vighnova Studio Journal" },
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Journal", path: "/journal" },
+          ]),
+        ]}
       />
       <Footer />
     </>

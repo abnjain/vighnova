@@ -8,7 +8,8 @@ import { JaaliPanel } from "@/components/ui/JaaliPanel";
 import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { SampleNote } from "@/components/ui/SampleNote";
 import { getNextProject, getProject, projects } from "@/content/projects";
-import { breadcrumbSchema, creativeWorkSchema } from "@/lib/schema";
+import { getService } from "@/content/services";
+import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +52,9 @@ export default async function CaseStudyPage({
 
   const next = getNextProject(project.slug);
   const { heroVisual, narrative, bento } = project;
+  const serviceLinks = project.serviceSlugs
+    .map((serviceSlug) => getService(serviceSlug))
+    .filter((service): service is NonNullable<typeof service> => Boolean(service));
   const isLandscape = heroVisual.width / heroVisual.height > 1.4;
   const anchors = [
     { index: narrative.sections[0]?.index ?? "01", label: "Challenge", id: "challenge" },
@@ -184,6 +188,68 @@ export default async function CaseStudyPage({
                 <p className="type-body-lg max-w-[760px] text-obsidian/85">{section.body}</p>
               </div>
             ))}
+
+            {/* Project facts — entity-level detail for people and answer engines */}
+            <div className="flex max-w-[780px] flex-col gap-4 rounded-[12px] border border-obsidian/15 bg-bone-warm p-6 md:p-8">
+              <h2 className="type-title-lg">Project at a glance</h2>
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+                <div className="border-t border-obsidian/15 pt-4">
+                  <dt className="type-label text-obsidian/75">Industry</dt>
+                  <dd className="mt-1.5 text-[16px] leading-6 text-obsidian">{project.industry}</dd>
+                </div>
+                <div className="border-t border-obsidian/15 pt-4">
+                  <dt className="type-label text-obsidian/75">Capabilities</dt>
+                  <dd className="mt-1.5 flex flex-col gap-1 text-[16px] leading-6">
+                    {serviceLinks.map((service) => (
+                      <Link
+                        key={service.slug}
+                        href={`/services/${service.slug}`}
+                        className="underline decoration-obsidian/30 underline-offset-4 transition-colors duration-150 hover:text-vermilion"
+                      >
+                        {service.headline}
+                      </Link>
+                    ))}
+                  </dd>
+                </div>
+                <div className="border-t border-obsidian/15 pt-4">
+                  <dt className="type-label text-obsidian/75">Deliverables</dt>
+                  <dd className="mt-1.5">
+                    <ul className="flex flex-col gap-1.5 text-[16px] leading-6 text-obsidian">
+                      {project.deliverables.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 inline-block size-1.5 shrink-0 rotate-45 bg-vermilion"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+                <div className="border-t border-obsidian/15 pt-4">
+                  <dt className="type-label text-obsidian/75">Approach</dt>
+                  <dd className="mt-1.5">
+                    <ul className="flex flex-col gap-1.5 text-[16px] leading-6 text-obsidian">
+                      {project.approach.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 inline-block size-1.5 shrink-0 rotate-45 bg-vermilion"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              {project.isSample && (
+                <SampleNote>
+                  Sample project facts — replace with verified client details before launch.
+                </SampleNote>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -192,10 +258,13 @@ export default async function CaseStudyPage({
 
       {/* Visual system bento grid */}
       <section
-        aria-label="Visual system"
+        aria-labelledby="visual-system-heading"
         className="bg-bone pb-16 pt-12 lg:pb-24 lg:pt-16"
       >
         <div className="container-page flex flex-col gap-8">
+          <h2 id="visual-system-heading" className="sr-only">
+            Visual system and design details
+          </h2>
           <article className="grid gap-8 rounded-[12px] bg-obsidian p-6 text-bone md:p-8 lg:grid-cols-2 lg:items-center lg:p-10">
             <div className="flex flex-col gap-5">
               <p className="type-label flex items-center gap-2 text-bone/80">
@@ -322,6 +391,11 @@ export default async function CaseStudyPage({
       <JsonLd
         data={[
           creativeWorkSchema(project),
+          webPageSchema({
+            path: `/work/${project.slug}`,
+            name: `${project.title} Case Study — Vighnova Studio`,
+            description: project.summary,
+          }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Work", path: "/work" },

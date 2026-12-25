@@ -85,6 +85,20 @@ export const projects: Project[] = [
         note: "Modular type scale, 8px spacing rhythm, and single-weight vector iconography.",
       },
     },
+    industry: "Healthcare technology",
+    serviceSlugs: ["ui-ux-design", "creative-technology"],
+    deliverables: [
+      "Dual-mode design system",
+      "Patient triage mobile flow",
+      "Clinician dashboard interface",
+      "Production-ready component specifications",
+    ],
+    approach: [
+      "Card-based progressive diagnostic dialogue",
+      "Token-governed dark and light themes",
+      "Plain-language symptom cards",
+      "Three-tap triage per symptom cluster",
+    ],
     isSample: true,
   },
   {
@@ -164,6 +178,20 @@ export const projects: Project[] = [
         note: "Arch-derived logo frame, two-weight display type and uncoated, single-ink print specifications.",
       },
     },
+    industry: "Consumer packaged goods (FMCG)",
+    serviceSlugs: ["brand-identity"],
+    deliverables: [
+      "Logo and carved-arch frame",
+      "Packaging system (pouch, label, gifting)",
+      "Typography and colour system",
+      "Brand playbook with print specifications",
+    ],
+    approach: [
+      "Arch-derived logo geometry",
+      "Two-colour print specification",
+      "Uncoated stock selection",
+      "Shelf hierarchy across blends",
+    ],
     isSample: true,
   },
   {
@@ -243,6 +271,20 @@ export const projects: Project[] = [
         note: "Token-governed components for vehicle classes, fare states and live trip tracking.",
       },
     },
+    industry: "Mobility and private transport",
+    serviceSlugs: ["ui-ux-design"],
+    deliverables: [
+      "Mobile booking flow",
+      "Vehicle-class component library",
+      "Token-governed design system",
+      "iOS and Android design specifications",
+    ],
+    approach: [
+      "Three-state booking model: choose, confirm, ride",
+      "Dark editorial interface system",
+      "Shared design tokens across platforms",
+      "Contrast and accessibility review",
+    ],
     isSample: true,
   },
   {
@@ -322,6 +364,20 @@ export const projects: Project[] = [
         note: "Editorial type scale, 12-column grid and reusable MDX article components.",
       },
     },
+    industry: "Creator technology and media",
+    serviceSlugs: ["creative-technology", "ui-ux-design"],
+    deliverables: [
+      "Editorial web platform",
+      "MDX article system",
+      "Motion and interaction specification",
+      "Technical SEO and performance setup",
+    ],
+    approach: [
+      "Next.js and MDX content architecture",
+      "Editorial type scale and reading column",
+      "Transform and opacity motion only",
+      "Structured data and metadata defaults",
+    ],
     isSample: true,
   },
 ];

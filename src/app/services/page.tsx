@@ -1,6 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSection } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
 import {
   CapabilityRows,
@@ -9,8 +10,9 @@ import {
 } from "@/components/services/ServicesSections";
 import { OrnamentStrip } from "@/components/ui/OrnamentStrip";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { servicesPageFaqs } from "@/content/faqs";
 import { services } from "@/content/services";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -80,9 +82,28 @@ export default function ServicesPage() {
 
       <EngagementModels />
 
+      <FaqSection
+        id="services-faq"
+        index="/ 04 ०४"
+        label="Questions"
+        title="Before you brief us."
+        intro="How engagements are scoped, how long they take and the technology we build with."
+        faqs={servicesPageFaqs}
+        seeAllHref="/faq"
+        seeAllLabel="Read all questions"
+        className="pb-16 pt-4 lg:pb-[120px]"
+      />
+
       <JsonLd
         data={[
           ...services.map((service) => serviceSchema(service)),
+          webPageSchema({
+            path: "/services",
+            name: "Services — Brand Identity, UI/UX Design & Creative Technology",
+            description:
+              "End-to-end design and digital engineering from Vighnova Studio — brand identity, web and product UI/UX, design systems, creative technology and motion.",
+          }),
+          faqSchema(servicesPageFaqs, "/services"),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },

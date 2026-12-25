@@ -25,13 +25,22 @@ export const siteConfig = {
     phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE ?? "",
     googleBusinessUrl: process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL ?? "",
   },
-  /* Placeholder profile URLs — replace with verified studio profiles before launch. */
+  /* Placeholder profile URLs are shown in the UI, but only env-supplied (verified)
+     profiles are emitted as schema.org `sameAs` — see `verifiedSameAs` below. */
   socials: [
-    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "https://www.linkedin.com/company/vighnova-studio" },
-    { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X || "https://x.com/vighnovastudio" },
-    { label: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "https://www.instagram.com/vighnova.studio" },
-    { label: "Dribbble", href: process.env.NEXT_PUBLIC_SOCIAL_DRIBBBLE || "https://dribbble.com/vighnova" },
+    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "https://www.linkedin.com/company/vighnova-studio", verified: Boolean(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN) },
+    { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X || "https://x.com/vighnovastudio", verified: Boolean(process.env.NEXT_PUBLIC_SOCIAL_X) },
+    { label: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "https://www.instagram.com/vighnova.studio", verified: Boolean(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM) },
+    { label: "Dribbble", href: process.env.NEXT_PUBLIC_SOCIAL_DRIBBBLE || "https://dribbble.com/vighnova", verified: Boolean(process.env.NEXT_PUBLIC_SOCIAL_DRIBBBLE) },
   ],
+  /* Official studio profiles confirmed via environment variables — the only
+     URLs allowed into structured-data `sameAs`. */
+  verifiedSameAs: [
+    process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN,
+    process.env.NEXT_PUBLIC_SOCIAL_X,
+    process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM,
+    process.env.NEXT_PUBLIC_SOCIAL_DRIBBBLE,
+  ].filter((value): value is string => Boolean(value)),
   keywords: [
     "branding agency in Indore",
     "creative agency in Indore",

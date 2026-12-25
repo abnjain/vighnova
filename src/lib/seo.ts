@@ -10,6 +10,7 @@ export interface PageSeo {
   ogImageAlt?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
   authors?: string[];
   noIndex?: boolean;
 }
@@ -29,6 +30,7 @@ export function buildMetadata({
   ogImageAlt = `${siteConfig.name} — ${siteConfig.tagline}`,
   type = "website",
   publishedTime,
+  modifiedTime,
   authors,
   noIndex = false,
 }: PageSeo): Metadata {
@@ -39,7 +41,10 @@ export function buildMetadata({
     title,
     description,
     keywords: keywords ? [...keywords] : undefined,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: { "application/rss+xml": "/rss.xml" },
+    },
     robots: noIndex || !isIndexable ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       type: type === "article" ? "article" : "website",
@@ -49,7 +54,9 @@ export function buildMetadata({
       title: ogTitle,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: ogImageAlt }],
-      ...(type === "article" && publishedTime ? { publishedTime, authors } : {}),
+      ...(type === "article" && publishedTime
+        ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime, authors }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",

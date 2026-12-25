@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { JournalPost } from "@/types";
+import { getAuthor } from "@/content/authors";
 import { KolamStar } from "@/components/ui/KolamStar";
 import { cn, formatCardDate, formatReadTime, toDevanagari } from "@/lib/utils";
 
@@ -35,7 +36,7 @@ export function JournalCard({
       >
         <Image
           src={post.cover}
-          alt=""
+          alt={post.coverAlt}
           fill
           sizes="(min-width: 1024px) 360px, 90vw"
           className="object-cover"
@@ -72,7 +73,7 @@ export function JournalCard({
       <div className="flex items-center justify-between gap-4 border-t border-obsidian/10 pt-[17px]">
         <p className="type-label flex items-center gap-2 text-obsidian">
           <span aria-hidden="true" className="inline-block size-1.5 rotate-45 bg-vermilion" />
-          {post.author.name.toUpperCase()}
+          {getAuthor(post.authorSlug).name.toUpperCase()}
         </p>
         <Link
           href={`/journal/${post.slug}`}

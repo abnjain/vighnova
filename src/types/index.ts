@@ -62,6 +62,11 @@ export interface Project {
     sections: CaseStudySection[];
   };
   bento: CaseStudyBento;
+  /** Case-study facts used for at-a-glance details and structured data */
+  industry: string;
+  serviceSlugs: string[];
+  deliverables: string[];
+  approach: string[];
   isSample: boolean;
 }
 
@@ -108,6 +113,12 @@ export interface JournalSection {
   quote?: { text: string; attribution: string };
 }
 
+export interface JournalReference {
+  label: string;
+  href: string;
+  note?: string;
+}
+
 export interface JournalPost {
   slug: string;
   title: string;
@@ -115,12 +126,13 @@ export interface JournalPost {
   category: string;
   readMinutes: number;
   date: string;
+  /** Materially revised date — equals `date` until the essay is updated. */
+  dateModified: string;
   dateDisplay: string;
-  author: {
-    name: string;
-    role: string;
-    avatar?: string;
-  };
+  authorSlug: string;
+  tags: string[];
+  /** Related capability page, e.g. "brand-identity" */
+  relatedService?: string;
   cover: string;
   coverAlt: string;
   heroImage: string;
@@ -128,7 +140,36 @@ export interface JournalPost {
   heroCaption: string;
   intro: string;
   sections: JournalSection[];
+  references?: JournalReference[];
   isSample: boolean;
+}
+
+export interface Author {
+  slug: string;
+  name: string;
+  role: string;
+  bio: string;
+  avatar?: string;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+  link?: { label: string; href: string };
+}
+
+export interface FaqGroup {
+  id: string;
+  title: string;
+  intro?: string;
+  items: Faq[];
+}
+
+export interface GlossaryTerm {
+  term: string;
+  definition: string;
+  /** Service slug this definition belongs to */
+  service: string;
 }
 
 export interface TeamMember {

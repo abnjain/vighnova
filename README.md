@@ -38,7 +38,7 @@ npm run lint && npm run typecheck
 
 | Route | Page | Notes |
 |---|---|---|
-| `/` | Homepage | Hero, proof band, capabilities, client stories, journal, featured impact, CTA/footer |
+| `/` | Homepage | Hero, proof band, capabilities, journal, featured impact, client stories, CTA/footer |
 | `/work` | Selected work | Filterable editorial grid (All / Brand Identity / UI/UX Product / Web & Motion / Packaging) |
 | `/work/[slug]` | Case study | `curezy`, `gurujis-sunpreet`, `urban-chauffeur`, `unmutex` — dark hero, narrative, visual-system bento, next-project band |
 | `/services` | Services & process | Capabilities, 4-step process (dark), engagement models |
@@ -46,11 +46,13 @@ npm run lint && npm run typecheck
 | `/studio` | About | Manifesto hero, principles, collective, client words, trusted-by strip |
 | `/journal` | Journal index | Essay grid |
 | `/journal/[slug]` | Essay | Sticky index, reading column, pull quotes, continue reading |
-| `/contact` | Inquire | Split panel — dark info panel + validated inquiry form |
+| `/contact` | Inquire | Split panel — dark info panel + validated inquiry form, next steps and FAQ |
 | `/contact/received` | Confirmation | No-indexed thank-you state with scope/budget summary |
+| `/faq` | Questions & answers | Answer hub: 6 topic groups, 30 Q&As and a design/technology glossary (FAQPage + DefinedTermSet schema) |
 | `/privacy`, `/terms` | Legal | Plain-language templates, no-indexed until reviewed |
 | `/api/contact` | POST route handler | Zod validation, honeypot, rate limiting, Resend delivery |
 | `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | SEO | Generated metadata routes |
+| `/llms.txt`, `/rss.xml` | Machine-readable | LLM site map (optional) and journal RSS 2.0 feed |
 
 ---
 
@@ -65,6 +67,9 @@ src/
 │   ├── not-found.tsx         404 — hollow 404 over mehrab/baori illustration
 │   ├── robots.ts / sitemap.ts
 │   ├── opengraph-image.tsx + twitter-image.tsx
+│   ├── faq/                   FAQ hub (FAQPage + DefinedTermSet schema)
+│   ├── llms.txt/route.ts     Machine-readable site map for LLMs (optional)
+│   ├── rss.xml/route.ts      Journal RSS 2.0 feed
 │   ├── work/  services/  studio/  journal/  contact/  privacy/  terms/
 │   └── api/contact/route.ts
 ├── components/
@@ -74,10 +79,10 @@ src/
 │   ├── services/             CapabilityRows, ProcessBand, EngagementModels
 │   ├── journal/              JournalCard
 │   ├── contact/              ContactForm (client), ContactPanel
-│   ├── shared/               JsonLd, Analytics, MehrabClipDefs
+│   ├── shared/               JsonLd, Analytics, MehrabClipDefs, FaqSection, DefinitionList
 │   └── ui/                   Container, ButtonLink, SectionLabel, RangoliDivider, OrnamentStrip, KolamStar, JaaliPanel, SampleNote
-├── content/                  projects.ts · services.ts · journal.ts · studio.ts · testimonials.ts
-├── config/                   site.ts (NAP, socials, keywords) · navigation.ts
+├── content/                  projects.ts · services.ts · journal.ts · studio.ts · testimonials.ts · faqs.ts · definitions.ts · authors.ts
+├── config/                   site.ts (NAP, verified sameAs, socials, keywords) · navigation.ts
 ├── lib/                      seo.ts · schema.ts · validation.ts · og.tsx · fonts.ts · utils.ts
 ├── styles/tokens.css         Design-system CSS variables
 └── types/index.ts
@@ -124,12 +129,15 @@ The design direction ships with clearly-identified **sample content**. Everythin
 | `src/content/journal.ts` | Journal essays & authors |
 | `src/content/services.ts` | Services, capability tags, process steps, engagement models |
 | `src/content/studio.ts` | Team, principles, clients, studio quotes |
+| `src/content/faqs.ts` | Question-and-answer content across 6 topic groups (also drives FAQPage JSON-LD) |
+| `src/content/definitions.ts` | Glossary of brand, UI/UX and technology terms (drives `<dl>/<dfn>` blocks + DefinedTermSet) |
+| `src/content/authors.ts` | Author entities for journal essays (Person schema, bios) |
 | `src/config/site.ts` | Name, URL, email, socials, verified NAP details, keyword themes |
 
 Sections that display sample metrics / stories render a small `SampleNote` disclosure. Remove `isSample`/`SampleNote` once verified data is in place.
 
 **Placeholders to replace before launch (do not invent facts):**
-- Social profile URLs (defaults in `src/config/site.ts` are placeholders — override via `NEXT_PUBLIC_SOCIAL_*`).
+- Social profile URLs (defaults in `src/config/site.ts` are placeholders — override via `NEXT_PUBLIC_SOCIAL_*`; only env-supplied profiles are emitted as schema.org `sameAs`).
 - Street address, phone and Google Business Profile URL via `NEXT_PUBLIC_BUSINESS_*`.
 - Real client stories, metrics, team portraits (current team photos are sample imagery; `team/abhinav-jain.jpg` is a generated placeholder portrait until a real photo is supplied).
 - Privacy / Terms legal copy.
@@ -147,16 +155,19 @@ No secrets are exposed to the client; the form posts JSON to the route handler.
 
 ---
 
-## SEO
+## SEO, GEO & AEO
 
-- **On-page:** unique title/description per page (`buildMetadata` in `src/lib/seo.ts`), canonical URLs, single `h1` per page, semantic section headings, descriptive alt text, internal linking from nav/footer/section CTAs.
-- **Metadata API:** Open Graph + X cards, per-route dynamic OG images (`opengraph-image.tsx` for `/`, `/work/[slug]`, `/services/[slug]`, `/journal/[slug]`), `metadataBase`.
-- **Structured data (JSON-LD):** `ProfessionalService` (Organization/LocalBusiness, with address, geo, `areaServed`, `knowsAbout`, offers, `sameAs`), `WebSite`, `BreadcrumbList` (all sub-pages), `Service` (services), `BlogPosting` (essays), `CreativeWork` (case studies). No invented ratings, reviews or awards.
-- **Technical:** `sitemap.xml` (static + dynamic routes), `robots.txt` (disallows `/api/` and `/contact/received`), custom 404, confirmation & legal pages `noindex`, `NEXT_PUBLIC_NOINDEX=true` blocks all crawling on staging/preview, security headers in `next.config.ts`.
-- **Local SEO:** Indore / Madhya Pradesh NAP in schema and contact panel, coordinate caption, Google Business Profile link slot (env-gated), India + Worldwide `areaServed`.
-- **Off-page readiness:** consistent NAP, social profile slots, shareable OG previews, linkable case studies and journal essays with authorship.
+Full audit, implementation record and measurement framework: [`GEO-AEO-REPORT.md`](./GEO-AEO-REPORT.md).
 
----
+- **On-page:** unique title/description per page (`buildMetadata` in `src/lib/seo.ts`), canonical URLs, single `h1` per page, semantic section headings, descriptive alt text, internal linking from nav/footer/section CTAs/FAQ answers.
+- **Metadata API:** Open Graph + X cards, per-route dynamic OG images (`opengraph-image.tsx` for `/`, `/work/[slug]`, `/services/[slug]`, `/journal/[slug]`), `metadataBase`, RSS alternate link.
+- **Structured data (JSON-LD, entity-linked by `@id`):** `ProfessionalService` (address, geo, `areaServed`, `knowsAbout`, `makesOffer`, `contactPoint`, verified-only `sameAs`), `WebSite`, `WebPage`/`AboutPage`/`ContactPage`/`CollectionPage` with `isPartOf` + `about`, `Blog` + `ItemList`, `Service`, `FAQPage` (services, service details, studio, contact, FAQ hub), `DefinedTermSet` (glossary), `BlogPosting` (with `Person` author, `dateModified`, `keywords`, `citation` sources), `Blog`, `CreativeWork` case studies, `BreadcrumbList`. No invented ratings, reviews or awards.
+- **Answer-engine content:** visible Q&A blocks with direct answers on 6 pages, a `/faq` hub with 6 topic groups + glossary, definition blocks on every capability page, "Project at a glance" facts on case studies, next-steps on contact, sources & further reading on essays.
+- **AI crawler access:** `robots.txt` explicitly allows search and answer-engine crawlers (Googlebot, Bingbot, Applebot, DuckDuckBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User) and handles training crawlers separately via `AI_TRAINING_CRAWLERS=allow|disallow` (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent). `/api/` and `/contact/received` are always disallowed.
+- **Machine-readable extras:** `/llms.txt` (optional site map for LLMs) and `/rss.xml` (journal feed).
+- **Technical:** `sitemap.xml` (static + dynamic routes, journal `lastmod` from `dateModified`), `robots.txt`, custom 404, confirmation & legal pages `noindex`, `NEXT_PUBLIC_NOINDEX=true` blocks all crawling on staging/preview, security headers in `next.config.ts`.
+- **Local SEO:** Indore / Madhya Pradesh NAP in schema and contact panel, coordinate caption, Google Business Profile link slot (env-gated), India + Worldwide `areaServed`, Indore-specific Q&A content.
+- **Off-page readiness:** consistent NAP, verified social `sameAs` slots, shareable OG previews, linkable case studies and journal essays with authorship and cited sources.
 
 ## Analytics
 
@@ -170,10 +181,12 @@ Verified on the production build (`next start`):
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| `/` | 95 | 100 | 100 | 100 |
+| `/` | 100 | 100 | 100 | 100 |
+| `/faq` | 100 | 100 | 100 | 100 |
 | `/work` | 98 | 100 | 100 | 100 |
 | `/work/curezy` | 98 | 100 | 100 | 100 |
 | `/services` | 100 | 100 | 100 | 100 |
+| `/services/brand-identity` | 100 | 100 | 100 | 100 |
 | `/studio` | 97 | 100 | 100 | 100 |
 | `/journal` | 98 | 100 | 100 | 100 |
 | `/contact` | 98 | 100 | 100 | 100 |
@@ -181,7 +194,8 @@ Verified on the production build (`next start`):
 - axe-core: **0 violations** across all audited pages (WCAG 2.0/2.1/2.2 A + AA + best-practice rules).
 - CLS 0 on every page; hero image is `priority` + `fetchPriority="high"`; fonts self-hosted via `next/font`.
 - Keyboard: skip link, visible focus rings, mobile menu opens with Enter and closes with Escape, tab semantics on story switcher and project filters, labelled form fields with `aria-invalid` / error descriptions.
-- `prefers-reduced-motion` disables reveals and smooth scrolling.
+- `prefers-reduced-motion` disables reveals and the smooth scroll used when re-clicking the current page's menu item.
+- Navigation (`ScrollManager`): every route change ends at the top of the page. A freshly opened page enters from its bottom edge and glides up to the start (600–1100ms ease-out, cancelled by wheel/touch/key input, skipped under `prefers-reduced-motion`). Only links that carry a section hash (e.g. `/services#process`, case-study section nav) jump to a section, honouring `scroll-padding-top` for the fixed header. Browser scroll restoration is disabled, so menu clicks and back/forward never resume mid-page.
 - No horizontal overflow at 390px on any route.
 
 ---
@@ -203,7 +217,7 @@ All imagery originates from the Figma design (exported via the Figma connector) 
 ```bash
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint (core-web-vitals + typescript)
-npm run build       # production build — 36 routes, all static except /api & /contact/received
+npm run build       # production build — 39 routes, all static except /api & /contact/received
 ```
 
-Manual checks performed: route status codes, internal link crawl (18 pages, 0 broken), contact form validation + submission → confirmation, mobile menu interactions, JSON-LD parse check, sitemap/robots output, Lighthouse + axe audits, desktop (1440px) and mobile (390px) visual comparison against the Figma frames.
+Manual checks performed: route status codes, internal link crawl (20 pages, 0 broken), contact form validation + submission → confirmation, mobile menu interactions, JSON-LD entity/reference validation across 12 page types, sitemap/robots/llms.txt/rss.xml output, Lighthouse + axe audits, desktop (1440px), tablet (768px) and mobile (390px) visual comparison against the Figma frames.

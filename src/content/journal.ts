@@ -16,11 +16,10 @@ export const journalPosts: JournalPost[] = [
     readMinutes: 6,
     date: "2026-12-14",
     dateDisplay: "December 14, 2026",
-    author: {
-      name: "Divya Sharma",
-      role: "Founder & Creative Director — Indore",
-      avatar: "/images/studio/divya-sharma.jpg",
-    },
+    dateModified: "2026-12-14",
+    tags: ["Brand systems", "Indian design", "Architectural restraint", "Grid discipline", "Brand strategy"],
+    relatedService: "brand-identity",
+    authorSlug: "divya-sharma",
     cover: "/images/journal/article-architecture.jpg",
     coverAlt:
       "Architectural packaging and editorial stationery arranged on carved sandstone beside a vermilion card",
@@ -58,6 +57,18 @@ export const journalPosts: JournalPost[] = [
         ],
       },
     ],
+    references: [
+      {
+        label: "Indian Culture portal — Ministry of Culture, Government of India",
+        href: "https://indianculture.gov.in/",
+        note: "Further reading on Indian architectural and craft traditions.",
+      },
+      {
+        label: "Archaeological Survey of India",
+        href: "https://asi.nic.in/",
+        note: "Reference for protected monuments and heritage structures.",
+      },
+    ],
     isSample: true,
   },
   {
@@ -69,10 +80,10 @@ export const journalPosts: JournalPost[] = [
     readMinutes: 8,
     date: "2026-11-08",
     dateDisplay: "November 8, 2026",
-    author: {
-      name: "Arjun Rao",
-      role: "Product Design Lead — Indore",
-    },
+    dateModified: "2026-11-08",
+    tags: ["Healthcare UX", "Progressive disclosure", "Typography hierarchy", "Product design"],
+    relatedService: "ui-ux-design",
+    authorSlug: "arjun-rao",
     cover: "/images/journal/article-healthcare.jpg",
     coverAlt: "Dark-mode healthcare interface floating above stepped black stone geometry",
     heroImage: "/images/journal/article-healthcare.jpg",
@@ -108,6 +119,18 @@ export const journalPosts: JournalPost[] = [
         ],
       },
     ],
+    references: [
+      {
+        label: "Nielsen Norman Group — Progressive Disclosure",
+        href: "https://www.nngroup.com/articles/progressive-disclosure/",
+        note: "Background on staging complex tasks across steps.",
+      },
+      {
+        label: "W3C — Web Content Accessibility Guidelines (WCAG) 2.2",
+        href: "https://www.w3.org/TR/WCAG22/",
+        note: "Contrast and readability criteria referenced in the design review.",
+      },
+    ],
     isSample: true,
   },
   {
@@ -119,10 +142,10 @@ export const journalPosts: JournalPost[] = [
     readMinutes: 5,
     date: "2026-10-21",
     dateDisplay: "October 21, 2026",
-    author: {
-      name: "Meera Nair",
-      role: "Motion & 3D Director — Indore",
-    },
+    dateModified: "2026-10-21",
+    tags: ["Motion design", "Kinetic typography", "Core Web Vitals", "Accessibility"],
+    relatedService: "creative-technology",
+    authorSlug: "meera-nair",
     cover: "/images/journal/article-motion.jpg",
     coverAlt: "Sculptural matte obsidian glass kinetic form lit in vermilion",
     heroImage: "/images/journal/article-motion.jpg",
@@ -156,6 +179,23 @@ export const journalPosts: JournalPost[] = [
         body: [
           "Every motion treatment is disabled under prefers-reduced-motion. Delight that ignores accessibility is decoration, not design.",
         ],
+      },
+    ],
+    references: [
+      {
+        label: "web.dev — Interaction to Next Paint (INP)",
+        href: "https://web.dev/articles/inp",
+        note: "How interaction responsiveness is measured.",
+      },
+      {
+        label: "W3C WCAG 2.2 — Animation from Interactions",
+        href: "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+        note: "Accessibility guidance for motion.",
+      },
+      {
+        label: "MDN — prefers-reduced-motion",
+        href: "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        note: "Detecting the user’s motion preference.",
       },
     ],
     isSample: true,
