@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme {
+  --color-bone: #ebe8e1;
+  --color-bone-warm: #e2dfd7;
+  --color-obsidian: #121214;
+  --color-obsidian-surface: #1e1f23;
+  --color-vermilion: #e04f2e;
+  --color-slate: #7a7d85;
+  /* Darkened cool slate for small text — WCAG AA (4.5:1+) on bone surfaces */
+  --color-slate-ink: #585b65;
+  --color-sage: #4e7a66;
+
+  --radius-btn: 6px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  --ease-vn: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), "Arial", "Helvetica", sans-serif;
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-obsidian);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-vermilion);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* 12-column Swiss editorial grid: 1440px canvas, 80px page margin → 1280px content */
+  .container-page {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 40px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .container-page {
+      padding-inline: 56px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .container-page {
+      padding-inline: 80px;
+    }
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  /* Type scale — responsive, derived from docs/design_system.md */
+  .type-display-xl {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3.25rem, 8.6vw, 7.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .type-display-lg {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .type-headline-lg {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .type-headline-md {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .type-title-lg {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .type-title-md {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .type-body-lg {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .type-body-md {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.1667;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Thin architectural hairlines */
+  .hairline-t {
+    border-top: 1px solid var(--vn-hairline-light);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--vn-hairline-light);
+  }
+
+  .hairline-dark-t {
+    border-top: 1px solid var(--vn-hairline-dark);
+  }
+
+  .hairline-dark-b {
+    border-bottom: 1px solid var(--vn-hairline-dark);
+  }
+
+  /* Frosted glass — reserved for hero dock cards & floating header chrome */
+  .glass-light {
+    background: rgba(235, 232, 225, 0.62);
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+  }
+
+  .glass-chrome {
+    background: rgba(235, 232, 225, 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Carved jaali latticework margin panels */
+  .jaali-field {
+    background-image:
+      linear-gradient(45deg, transparent 46%, rgba(235, 232, 225, 0.16) 47%, rgba(235, 232, 225, 0.16) 53%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, rgba(235, 232, 225, 0.16) 47%, rgba(235, 232, 225, 0.16) 53%, transparent 54%);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+  }
+
+  .jaali-field-right {
+    background-image:
+      linear-gradient(45deg, transparent 46%, rgba(235, 232, 225, 0.16) 47%, rgba(235, 232, 225, 0.16) 53%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, rgba(235, 232, 225, 0.16) 47%, rgba(235, 232, 225, 0.16) 53%, transparent 54%);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent);
+  }
+
+  /* 5-cusp scalloped mehrab arch silhouette (clipPath lives in MehrabClipDefs) */
+  .mehrab-arch {
+    border-radius: 9999px 9999px 12px 12px;
+  }
+
+  .mehrab-clip {
+    -webkit-clip-path: url("#vn-mehrab-clip");
+    clip-path: url("#vn-mehrab-clip");
+  }
+
+  /* Diagonal cut corner used by the vermilion CTA block */
+  .cta-cutout {
+    clip-path: polygon(56px 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  @media (max-width: 767px) {
+    .cta-cutout {
+      clip-path: polygon(32px 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* Understated reveal — only transforms & opacity, respects reduced motion */
+  .reveal {
+    animation: vn-reveal var(--vn-duration-enter) var(--vn-ease) both;
+  }
+
+  .reveal-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .reveal-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .reveal-delay-3 {
+    animation-delay: 180ms;
+  }
+
+  @keyframes vn-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3 {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

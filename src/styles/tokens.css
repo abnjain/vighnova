@@ -1,0 +1,53 @@
+/* ---------------------------------------------------------------------------
+ * Vighnova Studio — design tokens
+ * Source of truth: docs/design_system.md (50% Indian architectural heritage
+ * × 50% Swiss editorial discipline).
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* Core palette — strictly restrained to four architectural tones + status */
+  --vn-bone: #ebe8e1;
+  --vn-bone-warm: #e2dfd7;
+  --vn-obsidian: #121214;
+  --vn-obsidian-surface: #1e1f23;
+  --vn-vermilion: #e04f2e;
+  --vn-slate: #7a7d85;
+  --vn-slate-ink: #585b65;
+  --vn-sage: #4e7a66;
+
+  /* Paper / ink aliases */
+  --vn-paper: var(--vn-bone);
+  --vn-ink: var(--vn-obsidian);
+  --vn-paper-elevated: var(--vn-bone-warm);
+
+  /* Hairlines & overlays */
+  --vn-hairline-light: rgba(18, 18, 20, 0.12);
+  --vn-hairline-light-strong: rgba(18, 18, 20, 0.24);
+  --vn-hairline-dark: rgba(235, 232, 225, 0.14);
+  --vn-hairline-dark-strong: rgba(235, 232, 225, 0.24);
+  --vn-glass-bone: rgba(235, 232, 225, 0.62);
+  --vn-glass-bone-strong: rgba(235, 232, 225, 0.9);
+  --vn-glass-obsidian: rgba(18, 18, 20, 0.8);
+
+  /* Spacing scale */
+  --vn-space-xs: 4px;
+  --vn-space-sm: 8px;
+  --vn-space-md: 16px;
+  --vn-space-lg: 24px;
+  --vn-space-xl: 32px;
+  --vn-section-sm: 64px;
+  --vn-section-lg: 96px;
+  --vn-section-xl: 120px;
+  --vn-page-margin: 48px;
+
+  /* Shape */
+  --vn-radius-sm: 6px;
+  --vn-radius-card: 12px;
+  --vn-radius-lg: 16px;
+  --vn-radius-pill: 9999px;
+
+  /* Motion */
+  --vn-ease: cubic-bezier(0.2, 0, 0, 1);
+  --vn-duration-state: 150ms;
+  --vn-duration-enter: 280ms;
+}
