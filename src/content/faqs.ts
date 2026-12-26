@@ -275,7 +275,7 @@ export const uiUxFaqs: Faq[] = [
 ];
 
 export const creativeTechnologyFaqs: Faq[] = [
-  webFaqs[3],
+  webFaqs[3], 
   webFaqs[0],
   webFaqs[1],
   webFaqs[2],
